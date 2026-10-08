@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usta Bul — Usta Bul</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ustabul.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body class="home">
+
+  <nav>
+    <a href="index.html" class="nav-logo">🔧 Aranan Usta</a>
+    <div class="nav-linkler">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="ustabul.html" class="aktif">Usta Bul</a>
+      <a href="iletisim.html">İletişim</a>
+    </div>
+    <div class="nav-sag">
+      <a href="login.html" class="btn-nav-giris">Giriş Yap</a>
+      <a href="login.html" class="btn-nav-kayit">Kayıt Ol</a>
+    </div>
+  </nav>
+
+  <!-- FİLTRE BARI -->
+  <div class="filtre-bar">
+    <div class="filtre-ic">
+      <div class="filtre-grup">
+        <label>Kategori</label>
+        <select id="f-kategori" onchange="filtrele()">
+          <option value="">Tümü</option>
+          <option>Elektrik</option>
+          <option>Tesisat</option>
+          <option>Boya & Badana</option>
+          <option>Alçıpan</option>
+          <option>Fayans & Seramik</option>
+          <option>Parke</option>
+          <option>Klima</option>
+          <option>Marangoz</option>
+          <option>Çatı</option>
+        </select>
+      </div>
+      <div class="filtre-grup">
+        <label>Şehir</label>
+        <select id="f-sehir" onchange="filtrele()">
+          <option value="">Tümü</option>
+          <option>İstanbul</option>
+          <option>Ankara</option>
+          <option>İzmir</option>
+          <option>Bursa</option>
+          <option>Antalya</option>
+        </select>
+      </div>
+      <div class="filtre-grup">
+        <label>Min. Puan</label>
+        <select id="f-puan" onchange="filtrele()">
+          <option value="">Tümü</option>
+          <option value="4.5">4.5 ve üzeri</option>
+          <option value="4.0">4.0 ve üzeri</option>
+          <option value="3.5">3.5 ve üzeri</option>
+        </select>
+      </div>
+      <div class="filtre-grup">
+        <label>Sıralama</label>
+        <select id="f-siralama" onchange="filtrele()">
+          <option value="puan">En yüksek puan</option>
+          <option value="yorum">En çok yorum</option>
+          <option value="fiyat-az">En düşük fiyat</option>
+          <option value="fiyat-cok">En yüksek fiyat</option>
+        </select>
+      </div>
+      <div class="filtre-grup arama-grup">
+        <label>İsim Ara</label>
+        <input type="text" id="f-ara" placeholder="Usta adı..." oninput="filtrele()">
+      </div>
+    </div>
+  </div>
+
+  <!-- İÇERİK -->
+  <div class="sayfa-icerik">
+
+    <!-- SONUÇ BAŞLIĞI -->
+    <div class="sonuc-baslik">
+      <span id="sonuc-sayi">12 usta bulundu</span>
+      <span class="sonuc-filtre" id="aktif-filtre"></span>
+    </div>
+
+    <!-- USTA GRID -->
+    <div class="usta-grid" id="usta-grid">
+
+      <!-- USTA KARTLARI JS ile doldurulacak -->
+
+    </div>
+
+    <div id="sonuc-yok" class="sonuc-yok" style="display:none;">
+      <div class="sonuc-yok-ikon">🔍</div>
+      <h3>Usta bulunamadı</h3>
+      <p>Farklı bir kategori veya şehir deneyin.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-icerik">
+      <div class="footer-sol">
+        <div class="footer-logo">🔧 Usta Bul</div>
+        <p>Türkiye'nin güvenilir usta platformu.</p>
+      </div>
+      <div class="footer-linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="ustabul.html">Usta Bul</a>
+        <a href="login.html">Giriş / Kayıt</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+    </div>
+    <div class="footer-alt">
+      <p>© 2026 Usta Bul — Tüm Hakları Saklıdır</p>
+    </div>
+  </footer>
+
+ <script>
+/* ---------- Örnek veri (backend'e geçince kaldır veya fetch ile değiştir) ---------- */
+const ustalar = [
+  { id:1, isim:"Mehmet Karaaslan", kategori:"Elektrik", sehir:"İstanbul", puan:4.9, yorum:87, fiyat:350, deneyim:12, renk:"#E8530A", harf:"MK", onayli:true, aciklama:"Konut ve işyeri elektrik tesisatı, sigorta değişimi, aydınlatma sistemleri." },
+  { id:2, isim:"Ahmet Yılmaz", kategori:"Tesisat", sehir:"İstanbul", puan:4.8, yorum:64, fiyat:400, deneyim:8, renk:"#3498db", harf:"AY", onayli:true, aciklama:"Banyo tadilatı, pipo tamiri, su tesisatı kurulumu ve bakımı." },
+  { id:3, isim:"Fatma Demir", kategori:"Boya & Badana", sehir:"Ankara", puan:4.9, yorum:112, fiyat:280, deneyim:15, renk:"#1A7A4A", harf:"FD", onayli:true, aciklama:"İç cephe boya, desen ve doku uygulamaları, badana hizmetleri." },
+  { id:4, isim:"Kemal Arslan", kategori:"Parke", sehir:"İzmir", puan:4.7, yorum:38, fiyat:320, deneyim:10, renk:"#5B3EC8", harf:"KA", onayli:true, aciklama:"Laminant ve masif parke döşeme, zemin yenileme, seramik kaplama." },
+  { id:5, isim:"Ali Çelik", kategori:"Klima", sehir:"Bursa", puan:4.6, yorum:55, fiyat:250, deneyim:7, renk:"#0097A7", harf:"AÇ", onayli:true, aciklama:"Klima montaj, bakım ve onarım. Tüm marka ve modellerde servis." },
+  { id:6, isim:"Hasan Kaya", kategori:"Alçıpan", sehir:"İstanbul", puan:4.5, yorum:29, fiyat:300, deneyim:6, renk:"#C0392B", harf:"HK", onayli:true, aciklama:"Alçıpan bölme duvar, asma tavan, dekoratif alçıpan uygulamaları." },
+  { id:7, isim:"Mustafa Şahin", kategori:"Fayans & Seramik", sehir:"Ankara", puan:4.8, yorum:73, fiyat:380, deneyim:11, renk:"#D35400", harf:"MŞ", onayli:true, aciklama:"Banyo, mutfak ve zemin fayans döşeme, derz ve silikon uygulamaları." },
+  { id:8, isim:"İbrahim Özkan", kategori:"Marangoz", sehir:"İzmir", puan:4.7, yorum:44, fiyat:420, deneyim:20, renk:"#7D6608", harf:"İÖ", onayli:true, aciklama:"Özel ahşap mobilya yapımı, kapı-pencere montajı, ahşap restorasyon." },
+  { id:9, isim:"Serkan Doğan", kategori:"Elektrik", sehir:"Antalya", puan:4.4, yorum:21, fiyat:300, deneyim:4, renk:"#E8530A", harf:"SD", onayli:false, aciklama:"Konut elektrik tesisatı, priz ve anahtar değişimi, enerji paneli bakımı." },
+  { id:10, isim:"Burak Arslan", kategori:"Tesisat", sehir:"Bursa", puan:4.3, yorum:18, fiyat:350, deneyim:5, renk:"#3498db", harf:"BA", onayli:true, aciklama:"Sıhhi tesisat, doğalgaz tesisatı, kombi bakım ve onarımı." },
+  { id:11, isim:"Yusuf Güler", kategori:"Çatı", sehir:"İstanbul", puan:4.6, yorum:33, fiyat:500, deneyim:14, renk:"#616A6B", harf:"YG", onayli:true, aciklama:"Çatı aktarma, su yalıtımı, kiremit onarımı ve çatı penceresi montajı." },
+  { id:12, isim:"Emre Koç", kategori:"Boya & Badana", sehir:"İzmir", puan:4.5, yorum:47, fiyat:260, deneyim:9, renk:"#1A7A4A", harf:"EK", onayli:true, aciklama:"Dış cephe ve iç mekan boya, ahşap boyama, epoksi zemin kaplama." }
+];
+
+/* ---------- Yardımcı fonksiyonlar ---------- */
+function yildizHtml(puan) {
+  const dolu = Math.round(puan); // yuvarla
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += `<span style="color:${i <= dolu ? '#F5A623' : '#ddd'}">★</span>`;
+  }
+  return html;
+}
+
+/* Güvenli DOM oluşturma: XSS riskini azaltmak için textContent kullanıyoruz */
+function kartOlusturElement(u) {
+  const kart = document.createElement('div');
+  kart.className = 'usta-kart';
+  kart.dataset.id = u.id;
+
+  const ust = document.createElement('div');
+  ust.className = 'usta-kart-ust';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'usta-avatar';
+  avatar.style.background = `linear-gradient(135deg, ${u.renk}, ${u.renk}99)`;
+  avatar.textContent = u.harf;
+
+  const bilgi = document.createElement('div');
+  bilgi.className = 'usta-bilgi';
+
+  const isim = document.createElement('div');
+  isim.className = 'usta-isim';
+  isim.textContent = u.isim;
+  if (u.onayli) {
+    const roz = document.createElement('span');
+    roz.className = 'onay-rozet';
+    roz.title = 'Kimlik onaylı';
+    roz.textContent = '✓';
+    isim.appendChild(roz);
+  }
+
+  const kategori = document.createElement('div');
+  kategori.className = 'usta-kategori';
+  kategori.textContent = `${u.kategori} · ${u.sehir}`;
+
+  const puan = document.createElement('div');
+  puan.className = 'usta-puan';
+  puan.innerHTML = yildizHtml(u.puan) + ` <span class="puan-deger">${u.puan.toFixed(1)}</span> <span class="yorum-sayi">(${u.yorum} yorum)</span>`;
+
+  bilgi.appendChild(isim);
+  bilgi.appendChild(kategori);
+  bilgi.appendChild(puan);
+
+  ust.appendChild(avatar);
+  ust.appendChild(bilgi);
+
+  const aciklama = document.createElement('p');
+  aciklama.className = 'usta-aciklama';
+  aciklama.textContent = u.aciklama;
+
+  const meta = document.createElement('div');
+  meta.className = 'usta-meta';
+  meta.innerHTML = `<span class="meta-item">🏅 ${u.deneyim} yıl deneyim</span> <span class="meta-item">📍 ${u.sehir}</span>`;
+
+  const alt = document.createElement('div');
+  alt.className = 'usta-kart-alt';
+  const fiyatDiv = document.createElement('div');
+  fiyatDiv.className = 'usta-fiyat';
+  fiyatDiv.innerHTML = `${u.fiyat} ₺ <span>/ saat</span>`;
+
+  const butonlar = document.createElement('div');
+  butonlar.className = 'usta-butonlar';
+
+  const btnMesaj = document.createElement('button');
+  btnMesaj.className = 'btn-mesaj';
+  btnMesaj.dataset.id = u.id;
+  btnMesaj.setAttribute('aria-label', `Mesaj gönder ${u.isim}`);
+  btnMesaj.textContent = '💬 Mesaj';
+
+  const btnProfil = document.createElement('button');
+  btnProfil.className = 'btn-profil';
+  btnProfil.dataset.id = u.id;
+  btnProfil.setAttribute('aria-label', `Profil ${u.isim}`);
+  btnProfil.textContent = 'Profil →';
+
+  butonlar.appendChild(btnMesaj);
+  butonlar.appendChild(btnProfil);
+
+  alt.appendChild(fiyatDiv);
+  alt.appendChild(butonlar);
+
+  kart.appendChild(ust);
+  kart.appendChild(aciklama);
+  kart.appendChild(meta);
+  kart.appendChild(alt);
+
+  return kart;
+}
+
+/* ---------- Render ve filtreleme ---------- */
+function renderUstalar(list) {
+  const grid = document.getElementById('usta-grid');
+  const sonucYok = document.getElementById('sonuc-yok');
+  const sonucSayi = document.getElementById('sonuc-sayi');
+
+  grid.innerHTML = '';
+  if (!list || list.length === 0) {
+    sonucYok.style.display = 'block';
+    sonucSayi.textContent = '0 usta bulundu';
+    return;
+  }
+
+  sonucYok.style.display = 'none';
+  sonucSayi.textContent = `${list.length} usta bulundu`;
+
+  const frag = document.createDocumentFragment();
+  list.forEach(u => frag.appendChild(kartOlusturElement(u)));
+  grid.appendChild(frag);
+}
+
+/* Debounce (kısa gecikme ile arama) */
+let filtreTimeout = null;
+function filtrele() {
+  clearTimeout(filtreTimeout);
+  filtreTimeout = setTimeout(async () => {
+    const kategori = document.getElementById('f-kategori').value;
+    const sehir = document.getElementById('f-sehir').value;
+    const minPuan = parseFloat(document.getElementById('f-puan').value) || 0;
+    const siralama = document.getElementById('f-siralama').value;
+    const ara = document.getElementById('f-ara').value.trim().toLowerCase();
+
+    // Eğer backend'e bağlanacaksan burayı fetch ile değiştir:
+    // const data = await fetchUstalar({ kategori, sehir, minPuan, siralama, ara, page:1, pageSize:12 });
+    // renderUstalar(data.items);
+
+    // Şimdilik local array ile filtrele
+    let sonuc = ustalar.filter(u => {
+      if (kategori && u.kategori !== kategori) return false;
+      if (sehir && u.sehir !== sehir) return false;
+      if (u.puan < minPuan) return false;
+      if (ara && !u.isim.toLowerCase().includes(ara)) return false;
+      return true;
+    });
+
+    if (siralama === 'puan') sonuc.sort((a,b) => b.puan - a.puan);
+    else if (siralama === 'yorum') sonuc.sort((a,b) => b.yorum - a.yorum);
+    else if (siralama === 'fiyat-az') sonuc.sort((a,b) => a.fiyat - b.fiyat);
+    else if (siralama === 'fiyat-cok') sonuc.sort((a,b) => b.fiyat - a.fiyat);
+
+    renderUstalar(sonuc);
+
+    // Aktif filtre etiketi
+    const aktifFiltre = document.getElementById('aktif-filtre');
+    const filtreler = [];
+    if (kategori) filtreler.push(kategori);
+    if (sehir) filtreler.push(sehir);
+    aktifFiltre.textContent = filtreler.length ? `→ ${filtreler.join(', ')}` : '';
+  }, 180);
+}
+
+/* ---------- Event delegation: buton tıklamaları ---------- */
+document.getElementById('usta-grid').addEventListener('click', function(e) {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (btn.classList.contains('btn-profil')) {
+    // Profil sayfasına yönlendir
+    window.location.href = `/profil.html?id=${encodeURIComponent(id)}`;
+  } else if (btn.classList.contains('btn-mesaj')) {
+    // Giriş kontrolü: örnek stub. Gerçek kontrol backend auth ile yapılmalı.
+    if (!isLoggedIn()) {
+      // login sayfasına yönlendir; login sonrası geri dönüş ekleyebilirsin
+      window.location.href = `/login.html?returnUrl=${encodeURIComponent('/chat.html?to=' + id)}`;
+      return;
+    }
+    // Chat sayfasına yönlendir veya SignalR penceresi aç
+    window.location.href = `/chat.html?to=${encodeURIComponent(id)}`;
+  }
+});
+
+/* ---------- Basit auth kontrol stub (backend ile değiştir) ---------- */
+function isLoggedIn() {
+  // Gerçek uygulamada: cookie/jwt kontrolü veya API çağrısı yap
+  // Örnek: return Boolean(localStorage.getItem('token'));
+  return false; // geliştirme aşamasında false; gerçek projede backend'e bağla
+}
+
+/* ---------- Backend fetch örneği (kullanmak istersen) ---------- */
+
+// async function fetchUstalar(params = {}) {
+//   const qs = new URLSearchParams(params).toString();
+//   const res = await fetch(`/api/ustalar?${qs}`);
+//   if (!res.ok) throw new Error('Veri alınamadı');
+//   return res.json(); // { items: [...], total: 123 }
+// }
+
+
+/* ---------- Başlangıç: sayfa yüklendiğinde filtre uygula ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // filtre alanlarına event bağla (eğer HTML onchange/oninput yoksa)
+  ['f-kategori','f-sehir','f-puan','f-siralama','f-ara'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName.toLowerCase() === 'input') el.addEventListener('input', filtrele);
+    else el.addEventListener('change', filtrele);
+  });
+
+  filtrele();
+});
+</script>
+
+</body>
+</html>

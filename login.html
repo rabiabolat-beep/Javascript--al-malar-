@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt / Giriş — Usta Bul</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login">
+
+  <nav>
+    <a href="index.html" class="nav-logo">🔧Aranan Usta</a>
+    <div class="nav-linkler">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="ustabul.html">Usta Bul</a>
+      <a href="iletisim.html">İletişim</a>
+    </div>
+  </nav>
+
+  <div class="login-sayfa">
+    <div class="container">
+
+      <div class="tabs">
+        <button id="tab-giris" class="aktif" onclick="showForm('login')">Giriş Yap</button>
+        <button id="tab-kayit" onclick="showForm('register')">Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ FORMU -->
+      <div id="login" class="form active">
+        <h2>Tekrar hoş geldin 👋</h2>
+        <p class="form-aciklama">Hesabına giriş yap, işlerine devam et.</p>
+        <form>
+          <label>E-posta</label>
+          <input type="email" placeholder="ornek@email.com" required>
+          <label>Şifre</label>
+          <div class="sifre-alani">
+            <input type="password" id="sifre-giris" placeholder="Şifrenizi girin" required>
+            <span class="goz" onclick="sifreyiGoster('sifre-giris', this)">👁</span>
+          </div>
+          <div class="unuttu">
+            <a href="#">Şifremi unuttum</a>
+          </div>
+          <button type="submit">Giriş Yap →</button>
+        </form>
+        <p class="alt-link">Hesabın yok mu? <a href="#" onclick="showForm('register')">Kayıt ol</a></p>
+      </div>
+
+      <!-- KAYIT FORMU -->
+      <div id="register" class="form">
+        <h2>Hesap oluştur ✨</h2>
+        <p class="form-aciklama">Müşteri veya usta olarak kaydol.</p>
+
+        <form>
+          <label>Ad Soyad</label>
+          <input type="text" placeholder="Adınız Soyadınız" required>
+
+          <label>E-posta</label>
+          <input type="email" placeholder="ornek@email.com" required>
+
+          <label>Telefon</label>
+          <input type="tel" placeholder="05XX XXX XX XX" required>
+
+          <label>Şifre</label>
+          <div class="sifre-alani">
+            <input type="password" id="sifre-kayit" placeholder="En az 8 karakter" required>
+            <span class="goz" onclick="sifreyiGoster('sifre-kayit', this)">👁</span>
+          </div>
+
+          <label>Hesap türü</label>
+          <div class="hesap-turu">
+            <label class="tur-kart" id="musteri-kart">
+              <input type="radio" name="tur" value="musteri" checked onchange="turDegisti('musteri')">
+              <span class="tur-ikon">👤</span>
+              <span class="tur-ad">Müşteri</span>
+              <span class="tur-aciklama">Usta arıyorum</span>
+            </label>
+            <label class="tur-kart" id="usta-kart">
+              <input type="radio" name="tur" value="usta" onchange="turDegisti('usta')">
+              <span class="tur-ikon">🔧</span>
+              <span class="tur-ad">Usta</span>
+              <span class="tur-aciklama">İş almak istiyorum</span>
+            </label>
+          </div>
+
+          <!-- USTA EK ALANLARI -->
+          <div id="usta-alanlari" style="display:none;">
+            <div class="ayrac"><span>Usta Bilgileri</span></div>
+            <label>Uzmanlık alanı</label>
+            <select required>
+              <option value="">Seçiniz...</option>
+              <option>Elektrik</option>
+              <option>Tesisat</option>
+              <option>Boya & Badana</option>
+              <option>Alçıpan</option>
+              <option>Fayans & Seramik</option>
+              <option>Parke</option>
+              <option>Klima</option>
+              <option>Marangoz</option>
+              <option>Çatı</option>
+              <option>Diğer</option>
+            </select>
+
+            <label>Şehir</label>
+            <select required>
+              <option value="">Şehir seçin...</option>
+              <option>İstanbul</option>
+              <option>Ankara</option>
+              <option>İzmir</option>
+              <option>Bursa</option>
+              <option>Antalya</option>
+              <option>Adana</option>
+              <option>Konya</option>
+            </select>
+
+            <label>Deneyim (yıl)</label>
+            <select>
+              <option>1-2 yıl</option>
+              <option>3-5 yıl</option>
+              <option>5-10 yıl</option>
+              <option>10+ yıl</option>
+            </select>
+
+            <div class="bilgi-kutusu">
+              🛡️ Hesabınız admin onayından geçtikten sonra aktif olur.
+            </div>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" required>
+            <span><a href="#">Kullanım koşullarını</a> okudum ve kabul ediyorum.</span>
+          </label>
+
+          <button type="submit">Kayıt Ol →</button>
+        </form>
+        <p class="alt-link">Zaten hesabın var mı? <a href="#" onclick="showForm('login')">Giriş yap</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function showForm(name) {
+      document.getElementById('login').classList.remove('active');
+      document.getElementById('register').classList.remove('active');
+      document.getElementById(name).classList.add('active');
+
+      document.getElementById('tab-giris').classList.remove('aktif');
+      document.getElementById('tab-kayit').classList.remove('aktif');
+
+      if (name === 'login') document.getElementById('tab-giris').classList.add('aktif');
+      else document.getElementById('tab-kayit').classList.add('aktif');
+    }
+
+    function turDegisti(tur) {
+      const ustaAlanlari = document.getElementById('usta-alanlari');
+      const musteriKart = document.getElementById('musteri-kart');
+      const ustaKart = document.getElementById('usta-kart');
+
+      if (tur === 'usta') {
+        ustaAlanlari.style.display = 'block';
+        ustaKart.classList.add('secili');
+        musteriKart.classList.remove('secili');
+      } else {
+        ustaAlanlari.style.display = 'none';
+        musteriKart.classList.add('secili');
+        ustaKart.classList.remove('secili');
+      }
+    }
+
+    // Müşteri kartı başta seçili
+    document.getElementById('musteri-kart').classList.add('secili');
+
+    function sifreyiGoster(inputId, gozelement) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        gozelement.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        gozelement.textContent = '👁';
+      }
+    }
+  </script>
+</body>
+</html>
